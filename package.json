@@ -1,0 +1,21 @@
+{
+  "name": "ecommerce-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "client": "yarn workspace @ecommerce/client",
+    "api": "yarn workspace @ecommerce/api",
+    "dev": "concurrently \"yarn client dev\" \"yarn api dev\"",
+    "build": "yarn api build && yarn client build",
+    "install-all": "yarn install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
